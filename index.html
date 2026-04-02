@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic Arcade Games Gallery</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <header id="main-header">
+            <div class="header-content">
+                <h1>🕹️ CLASSIC ARCADE</h1>
+                <p class="subtitle">SELECT A GAME TO PLAY</p>
+            </div>
+        </header>
+
+        <main id="gallery" class="gallery">
+            <div class="game-card" data-game="snake">
+                <div class="game-card-screen">
+                    <canvas id="snake-preview" width="200" height="150"></canvas>
+                </div>
+                <div class="game-card-info">
+                    <h2>SNAKE</h2>
+                    <p>Guide the snake to eat food and grow longer. Don't hit the walls or yourself!</p>
+                    <div class="game-meta">
+                        <span class="difficulty easy">EASY</span>
+                        <span class="controls">Arrow Keys</span>
+                    </div>
+                    <button class="play-btn" onclick="launchGame('snake')">INSERT COIN</button>
+                </div>
+            </div>
+
+            <div class="game-card" data-game="breakout">
+                <div class="game-card-screen">
+                    <canvas id="breakout-preview" width="200" height="150"></canvas>
+                </div>
+                <div class="game-card-info">
+                    <h2>BREAKOUT</h2>
+                    <p>Bounce the ball to destroy all bricks. Don't let it fall past your paddle!</p>
+                    <div class="game-meta">
+                        <span class="difficulty medium">MEDIUM</span>
+                        <span class="controls">← → Keys</span>
+                    </div>
+                    <button class="play-btn" onclick="launchGame('breakout')">INSERT COIN</button>
+                </div>
+            </div>
+
+            <div class="game-card" data-game="tetris">
+                <div class="game-card-screen">
+                    <canvas id="tetris-preview" width="200" height="150"></canvas>
+                </div>
+                <div class="game-card-info">
+                    <h2>TETRIS</h2>
+                    <p>Stack falling blocks to complete rows. Speed increases as you level up!</p>
+                    <div class="game-meta">
+                        <span class="difficulty medium">MEDIUM</span>
+                        <span class="controls">Arrow Keys</span>
+                    </div>
+                    <button class="play-btn" onclick="launchGame('tetris')">INSERT COIN</button>
+                </div>
+            </div>
+
+            <div class="game-card" data-game="pong">
+                <div class="game-card-screen">
+                    <canvas id="pong-preview" width="200" height="150"></canvas>
+                </div>
+                <div class="game-card-info">
+                    <h2>PONG</h2>
+                    <p>The original arcade classic! Beat the AI opponent to 7 points.</p>
+                    <div class="game-meta">
+                        <span class="difficulty easy">EASY</span>
+                        <span class="controls">W / S Keys</span>
+                    </div>
+                    <button class="play-btn" onclick="launchGame('pong')">INSERT COIN</button>
+                </div>
+            </div>
+
+            <div class="game-card" data-game="asteroids">
+                <div class="game-card-screen">
+                    <canvas id="asteroids-preview" width="200" height="150"></canvas>
+                </div>
+                <div class="game-card-info">
+                    <h2>ASTEROIDS</h2>
+                    <p>Navigate through space and blast asteroids before they destroy your ship!</p>
+                    <div class="game-meta">
+                        <span class="difficulty hard">HARD</span>
+                        <span class="controls">← → ↑ Space</span>
+                    </div>
+                    <button class="play-btn" onclick="launchGame('asteroids')">INSERT COIN</button>
+                </div>
+            </div>
+
+            <div class="game-card" data-game="invaders">
+                <div class="game-card-screen">
+                    <canvas id="invaders-preview" width="200" height="150"></canvas>
+                </div>
+                <div class="game-card-info">
+                    <h2>SPACE INVADERS</h2>
+                    <p>Defend Earth from waves of descending aliens. Shoot them before they land!</p>
+                    <div class="game-meta">
+                        <span class="difficulty medium">MEDIUM</span>
+                        <span class="controls">← → Space</span>
+                    </div>
+                    <button class="play-btn" onclick="launchGame('invaders')">INSERT COIN</button>
+                </div>
+            </div>
+        </main>
+
+        <div id="game-container" class="game-container hidden">
+            <div class="game-header">
+                <button class="back-btn" onclick="exitGame()">← BACK</button>
+                <h2 id="game-title"></h2>
+                <div id="game-score" class="score">SCORE: <span id="score-value">0</span></div>
+            </div>
+            <canvas id="game-canvas"></canvas>
+            <div id="game-overlay" class="game-overlay hidden">
+                <div class="overlay-content">
+                    <h2 id="overlay-title">GAME OVER</h2>
+                    <p id="overlay-score"></p>
+                    <button class="play-btn" id="overlay-btn" onclick="restartGame()">PLAY AGAIN</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>CLASSIC ARCADE GAMES GALLERY &bull; USE KEYBOARD TO PLAY</p>
+        </footer>
+    </div>
+
+    <script src="games/snake.js"></script>
+    <script src="games/breakout.js"></script>
+    <script src="games/tetris.js"></script>
+    <script src="games/pong.js"></script>
+    <script src="games/asteroids.js"></script>
+    <script src="games/invaders.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
